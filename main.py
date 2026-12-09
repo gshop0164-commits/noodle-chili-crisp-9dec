@@ -12,6 +12,9 @@ ENTRY = (
     "garlic."
 )
 
+# The gate requires 1-180 characters; fail loudly instead of shipping bad text.
+assert 1 <= len(ENTRY) <= 180, "entry must be 1-180 characters"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
